@@ -25,3 +25,7 @@ This is a *local testing prototype*, not a published website, authentication sol
 6. Test across devices before representing any leaderboard as live or authoritative.
 
 This starter deliberately uses no account logins or exposed database credentials.
+
+## League badge credits
+
+Diamond, Master, and Grandmaster vector league badge assets in `assets/league/` are from [sc2-pulse/sc2-icons](https://github.com/sc2-pulse/sc2-icons), vector artwork © 2020 Oleksandr Masniuk and contributors, used under the MIT license. StarCraft II and related marks are trademarks of Blizzard Entertainment. League divisions shown by this project are custom and not official Blizzard rankings.
