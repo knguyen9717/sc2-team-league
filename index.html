@@ -32,7 +32,7 @@
 /* Custom sci-fi league emblem in the site header. */
 .league-brand{display:flex;align-items:center;gap:15px;min-width:0}.sc2-emblem{width:68px;height:68px;flex:none;filter:drop-shadow(0 0 9px rgba(77,191,255,.38))}.league-brand h1{line-height:1.16}.league-brand h1 small{line-height:1.4}
 @media(max-width:700px){.league-brand{gap:10px}.sc2-emblem{width:50px;height:50px}.league-brand h1{font-size:19px}.league-brand h1 small{font-size:10px}}
-</style></head><body><header><div class="league-brand"><svg class="sc2-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="SC2 League futuristic emblem"><defs><linearGradient id="sc2-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5f5ff"/><stop offset=".42" stop-color="#63c4fb"/><stop offset="1" stop-color="#285d99"/></linearGradient><linearGradient id="sc2-core" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#162c51"/><stop offset="1" stop-color="#07101f"/></linearGradient></defs><path d="M50 3 92 23 86 74 50 97 14 74 8 23Z" fill="url(#sc2-core)" stroke="url(#sc2-metal)" stroke-width="4"/><path d="M50 10 82 27 77 68 50 88 23 68 18 27Z" fill="none" stroke="#64d8ff" stroke-width="1.5" opacity=".65"/><path d="m27 29 13-7 10 7 10-7 13 7-4 13-14-5-5 8-5-8-14 5Z" fill="url(#sc2-metal)" opacity=".95"/><path d="m28 55 11-5 11 8 11-8 11 5-4 16-18 12-18-12Z" fill="#245885" stroke="#6ad7ff" stroke-width="1.2"/><text x="50" y="69" text-anchor="middle" fill="#ecfbff" stroke="#16365d" stroke-width=".6" font-size="25" font-family="system-ui,Arial,sans-serif" font-weight="900" letter-spacing="-1">SC2</text></svg><h1><small>CUSTOM STARCRAFT II</small>2V2 LEAGUE</h1></div><span class="tag">WINNER STAYS · SPLIT TEAMS</span></header><main><p class="notice">Prototype mode: saves to this browser only. No accounts, live sharing, Blizzard integration, or automatic SC2 lobby creation yet. Host controls are for local testing and are not secure authentication.</p><nav id="nav"></nav><section id="view"></section></main><footer>Fan-made league prototype · Not affiliated with Blizzard Entertainment. Import/export backups before clearing browser data.</footer><script>
+</style></head><body><header><div class="league-brand"><svg class="sc2-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="SC2 League futuristic emblem"><defs><linearGradient id="sc2-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5f5ff"/><stop offset=".42" stop-color="#63c4fb"/><stop offset="1" stop-color="#285d99"/></linearGradient><linearGradient id="sc2-core" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#162c51"/><stop offset="1" stop-color="#07101f"/></linearGradient></defs><path d="M50 3 92 23 86 74 50 97 14 74 8 23Z" fill="url(#sc2-core)" stroke="url(#sc2-metal)" stroke-width="4"/><path d="M50 10 82 27 77 68 50 88 23 68 18 27Z" fill="none" stroke="#64d8ff" stroke-width="1.5" opacity=".65"/><path d="m27 29 13-7 10 7 10-7 13 7-4 13-14-5-5 8-5-8-14 5Z" fill="url(#sc2-metal)" opacity=".95"/><path d="m28 55 11-5 11 8 11-8 11 5-4 16-18 12-18-12Z" fill="#245885" stroke="#6ad7ff" stroke-width="1.2"/><text x="50" y="69" text-anchor="middle" fill="#ecfbff" stroke="#16365d" stroke-width=".6" font-size="25" font-family="system-ui,Arial,sans-serif" font-weight="900" letter-spacing="-1">SC2</text></svg><h1><small>CUSTOM STARCRAFT II</small>2V2 LEAGUE</h1></div><span class="tag">WINNER STAYS · SPLIT TEAMS</span></header><main><p class="notice">Secure shared league setup in progress. Keep your existing browser backup until you sign in and import it. Visitors can view shared results after the first import.</p><div id="cloudPanel" class="card" aria-live="polite"><p class="sub">Connecting to shared league…</p></div><nav id="nav"></nav><section id="view"></section></main><footer>Fan-made league prototype · Not affiliated with Blizzard Entertainment. Import/export backups before clearing browser data.</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script><script>
 'use strict';
 const KEY='sc2league_starter_v1';
 const demoNames=['Player Alpha','Player Bravo','Player Charlie','Player Delta','Player Echo','Player Foxtrot','Player Golf','Player Hotel'];
@@ -54,7 +54,88 @@ function migrateRatingBase(data){
 let state;try{state=migrateRatingBase(JSON.parse(localStorage.getItem(KEY))||newState());localStorage.setItem(KEY,JSON.stringify(state));}catch(e){state=newState()}
 let tab='leaderboard',profileId=null,monthMode='all',editingId=null,manualMode=false,historyPage=1;
 const HISTORY_PAGE_SIZE=10;
-const $=q=>document.querySelector(q),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c])),save=()=>{localStorage.setItem(KEY,JSON.stringify(state));render()},find=id=>state.players.find(p=>p.id===Number(id)),flag=c=>{if(!/^[A-Z]{2}$/.test(c||''))return '🏳️';return [...c].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join('')};
+
+const PROJECT_URL='https://kiwufbetpykdfhoournv.supabase.co';
+const PUBLISHABLE_KEY='sb_publishable_VkXRb-ymVvDjAlOGsGJLsw_cD9sRRLG';
+const cloud=window.supabase?.createClient(PROJECT_URL,PUBLISHABLE_KEY);
+let sharedMode='local',sharedVersion=null,sharedStatus='',currentUser=null,currentRole=null,writeQueue=Promise.resolve(),writePending=0;
+function canWriteShared(){return currentRole==='admin'||currentRole==='host'}
+function drawCloudPanel(){
+ const el=document.getElementById('cloudPanel');if(!el)return;
+ const status=sharedMode==='shared'?'Shared database connected. Everyone sees the same standings.':'Shared database connected but not yet initialized with league data. Your existing browser copy is preserved.';
+ const identity=currentUser?'<span>Signed in: '+esc(currentUser.email||'')+' · '+esc(currentRole||'Awaiting admin approval')+'</span>':'<form id="cloudLoginForm" class="flex"><label style="flex:1;min-width:190px">Admin email<input name="email" type="email" autocomplete="email" required placeholder="Enter your Supabase email" /></label><button type="submit">Email sign-in link</button></form>';
+ el.innerHTML='<div class="stack"><strong>SC2 League · Supabase</strong><p class="sub">'+esc(sharedStatus||status)+'</p>'+identity+(currentUser?'<div class="flex"><button class="secondary smallbutton" id="cloudSignOut">Sign out</button>'+(canWriteShared()&&sharedMode!=='shared'?'<button class="good smallbutton" id="cloudImport">Import browser league to shared database</button>':'')+'</div>':'')+'</div>';
+}
+async function getCloudRole(){
+ if(!cloud)return;
+ const {data:{user},error}=await cloud.auth.getUser();if(error&&!/session missing/i.test(error.message||''))throw error;
+ currentUser=user||null;currentRole=null;
+ if(currentUser){
+  const role=await cloud.from('league_roles').select('role').eq('user_id',currentUser.id).maybeSingle();
+  if(role.error)throw role.error;
+  currentRole=role.data?.role||null;
+ }
+}
+async function refreshCloud(){
+ if(!cloud)return;
+ const {data,error}=await cloud.from('league_state').select('data,version').eq('id',1).maybeSingle();
+ if(error)throw error;
+ if(data&&typeof data.data==='object'&&Array.isArray(data.data.players)&&Array.isArray(data.data.matches)){
+  if(writePending>0)return;
+  if(sharedMode!=='shared'||Number(data.version)!==sharedVersion){
+   // Do not erase the independent local browser backup.
+   state=migrateRatingBase(data.data);
+   sharedVersion=Number(data.version);sharedMode='shared';render();
+  }
+ }else if(sharedMode!=='shared'){
+  sharedMode='local';
+ }
+ drawCloudPanel();
+}
+function enqueueCloudWrite(snapshot){
+ if(!cloud||sharedMode!=='shared')return;
+ if(!canWriteShared()){sharedStatus='View-only account: changes were not saved. Refreshing shared standings.';refreshCloud().catch(()=>{});drawCloudPanel();return}
+ writePending++;
+ writeQueue=writeQueue.then(async()=>{
+  const {data,error}=await cloud.from('league_state').update({data:snapshot,version:sharedVersion+1,updated_at:new Date().toISOString()}).eq('id',1).eq('version',sharedVersion).select('version').maybeSingle();
+  if(error||!data)throw error||Error('Another device updated the league. Reload and retry your change.');
+  sharedVersion=Number(data.version);sharedStatus='Shared database saved.';
+ }).catch(async err=>{
+  sharedStatus='Save failed: '+(err?.message||'Unknown error')+'. Your browser still has a local backup.';
+  alert(sharedStatus);
+ }).finally(()=>{writePending--;drawCloudPanel()});
+}
+async function initializeCloud(){
+ if(!cloud){sharedStatus='Unable to load secure database connection. Local browser data is unchanged.';drawCloudPanel();return}
+ try{await getCloudRole();await refreshCloud()}catch(err){sharedStatus='Database connection error: '+(err.message||'Unknown');drawCloudPanel()}
+ cloud.auth.onAuthStateChange(()=>{setTimeout(async()=>{try{await getCloudRole();await refreshCloud();render()}catch(e){sharedStatus=e.message;drawCloudPanel()}},0)});
+ setInterval(()=>{if(!writePending)refreshCloud().catch(e=>{sharedStatus='Sync failed: '+e.message;drawCloudPanel()})},12000);
+ window.addEventListener('focus',()=>{if(!writePending)refreshCloud().catch(()=>{})});
+ drawCloudPanel();
+}
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='cloudLoginForm')return;
+ e.preventDefault();
+ if(!cloud)return alert('Database connection unavailable.');
+ const email=String(new FormData(e.target).get('email')||'').trim();
+ const {error}=await cloud.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+ if(error)alert('Sign-in email failed: '+error.message+'. Check Supabase Authentication URL Configuration for this website.');
+ else alert('Check your email for a secure sign-in link. Use this browser to open it.');
+});
+document.addEventListener('click',async e=>{
+ if(e.target.id==='cloudSignOut'){await cloud.auth.signOut();currentUser=null;currentRole=null;drawCloudPanel();render()}
+ if(e.target.id==='cloudImport'){
+  if(!canWriteShared())return alert('Administrator approval required.');
+  if(sharedMode==='shared')return alert('A shared league already exists. Import was blocked to prevent overwriting it.');
+  if(!confirm('Import this browser\'s league to Supabase? Export your JSON backup first. This creates the first shared copy, including all players, MMR, history and game-night state.'))return;
+  const snap=JSON.parse(JSON.stringify(state));
+  const {data,error}=await cloud.from('league_state').insert({id:1,data:snap}).select('data,version').single();
+  if(error)return alert('Import failed: '+error.message);
+  sharedVersion=Number(data.version);sharedMode='shared';sharedStatus='League imported successfully. Other devices can now see the same records.';render();drawCloudPanel();
+ }
+});
+
+const $=q=>document.querySelector(q),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c])),save=()=>{localStorage.setItem(KEY,JSON.stringify(state));render();if(sharedMode==='shared')enqueueCloudWrite(JSON.parse(JSON.stringify(state)))},find=id=>state.players.find(p=>p.id===Number(id)),flag=c=>{if(!/^[A-Z]{2}$/.test(c||''))return '🏳️';return [...c].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join('')};
 const stats=(p,monthly=false)=>{if(!monthly)return {rating:p.rating,w:p.w,l:p.l,played:p.w+p.l,streak:p.streak,best:p.best};let mm=new Date().toISOString().slice(0,7),relevant=state.matches.filter(m=>m.month===mm&&[...m.a,...m.b].includes(p.id));let wins=relevant.filter(m=>(m.winner==='a'?m.a:m.b).includes(p.id)).length;return {rating:relevant.reduce((s,m)=>s+(m.deltas?.[p.id]||0),0),w:wins,l:relevant.length-wins,played:relevant.length,streak:0,best:0}};
 const division=(s,p,monthly=false)=>{const lifetime=monthly?stats(p,false):s;if(lifetime.played<10)return 'Provisional';const eligible=state.players.filter(x=>x.active!==false&&stats(x,false).played>=10).sort((a,b)=>b.rating-a.rating);const position=eligible.findIndex(x=>x.id===p.id);if(lifetime.rating>=1500&&eligible.length>=10&&position>=0&&position<Math.ceil(eligible.length*.1))return 'Grandmaster';return lifetime.rating>=1200?'Master':'Diamond'};
 const sorted=()=>state.players.filter(p=>p.active!==false).sort((a,b)=>stats(b,monthMode==='monthly').rating-stats(a,monthMode==='monthly').rating||stats(b,monthMode==='monthly').w-stats(a,monthMode==='monthly').w);
@@ -216,4 +297,5 @@ $('#view').addEventListener('submit',e=>{
 $('#view').addEventListener('submit',e=>{if(e.target.id!=='playerForm')return;e.preventDefault();let f=new FormData(e.target),name=String(f.get('name')).trim(),aliases=String(f.get('aliases')).split(',').map(x=>x.trim()).filter(Boolean),country=String(f.get('country')).trim().toUpperCase();if(!name)return;if(country&&!/^[A-Z]{2}$/.test(country))return alert('Use a 2-letter country code or leave blank.');let p=find(editingId);if(p){let ratingValue=Number(f.get('rating'));if(!Number.isSafeInteger(ratingValue)||Math.abs(ratingValue)>100000)return alert('Enter a valid MMR between -100,000 and 100,000.');Object.assign(p,{name,aliases,country,rating:ratingValue})}else state.players.push({id:state.nextId++,name,aliases,country,rating:1000,w:0,l:0,streak:0,best:0,active:true});editingId=null;save()});
 $('#view').addEventListener('change',async e=>{if(e.target.id==='import'){let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.players)||!Array.isArray(obj.matches)||!Number.isInteger(obj.nextId))throw Error('Invalid backup');if(confirm('Replace all local data with this backup?')){state=migrateRatingBase(obj);historyPage=1;save()}}catch(err){alert('Could not import backup: '+err.message)}}});
 render();
+initializeCloud();
 </script></body></html>
