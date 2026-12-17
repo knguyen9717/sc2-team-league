@@ -67,7 +67,7 @@
 #accountArea{margin-top:34px;padding-top:14px;border-top:1px solid var(--edge)}
 #accountArea #cloudPanel{background:#101b2d;max-width:100%}
 
-.race-icon{display:inline-flex;width:20px;height:20px;flex:0 0 20px;align-items:center;justify-content:center;vertical-align:middle}.race-icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 3px #0008)}.rankings-table .ranking-name .race-icon{flex:none}@media(max-width:700px){.rankings-table .ranking-name .race-icon{width:18px;height:18px;flex-basis:18px}}
+.race-icon{display:inline-flex;width:20px;height:20px;flex:0 0 20px;align-items:center;justify-content:center;vertical-align:middle}.race-icon img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 3px #0008)}.rankings-table .ranking-name .race-icon{flex:none}@media(max-width:700px){.rankings-table .ranking-name .race-icon{width:18px;height:18px;flex-basis:18px}}
 </style></head><body><header><div class="league-brand"><svg class="sc2-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="SC2 League futuristic emblem"><defs><linearGradient id="sc2-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5f5ff"/><stop offset=".42" stop-color="#63c4fb"/><stop offset="1" stop-color="#285d99"/></linearGradient><linearGradient id="sc2-core" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#162c51"/><stop offset="1" stop-color="#07101f"/></linearGradient></defs><path d="M50 3 92 23 86 74 50 97 14 74 8 23Z" fill="url(#sc2-core)" stroke="url(#sc2-metal)" stroke-width="4"/><path d="M50 10 82 27 77 68 50 88 23 68 18 27Z" fill="none" stroke="#64d8ff" stroke-width="1.5" opacity=".65"/><path d="m27 29 13-7 10 7 10-7 13 7-4 13-14-5-5 8-5-8-14 5Z" fill="url(#sc2-metal)" opacity=".95"/><path d="m28 55 11-5 11 8 11-8 11 5-4 16-18 12-18-12Z" fill="#245885" stroke="#6ad7ff" stroke-width="1.2"/><text x="50" y="69" text-anchor="middle" fill="#ecfbff" stroke="#16365d" stroke-width=".6" font-size="25" font-family="system-ui,Arial,sans-serif" font-weight="900" letter-spacing="-1">SC2</text></svg><h1><small>CUSTOM STARCRAFT II</small>2V2 LEAGUE</h1></div></header><main><p class="notice">Secure shared league setup in progress. Keep your existing browser backup until you sign in and import it. Visitors can view shared results after the first import.</p><nav id="nav"></nav><section id="view"></section><section id="accountArea" aria-label="League account and database status"><div id="cloudPanel" class="card" aria-live="polite"><p class="sub">Connecting to shared league…</p></div></section></main><footer>Fan-made league prototype · Not affiliated with Blizzard Entertainment. Import/export backups before clearing browser data.</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script><script>
 'use strict';
 const KEY='sc2league_starter_v1';
@@ -185,13 +185,8 @@ function countryFlag(code){
 const raceOptions=[['','Not selected'],['Terran','Terran'],['Zerg','Zerg'],['Protoss','Protoss'],['Random','Random']];
 function raceIcon(race){
  const name=String(race||'');if(!['Terran','Zerg','Protoss','Random'].includes(name))return '';
- const art={
- Terran:'<path d="M4 5 8 2h8l4 3 2 7-4 8H6l-4-8Z" fill="#1e5786" stroke="#8dd7ff" stroke-width="1.5"/><path d="M7 8h10l2 5-3 4H8l-3-4Z" fill="#092a48"/><path d="M7 11h10l-2 3H9Z" fill="#a4e7ff"/>',
- Zerg:'<path d="M3 3 9 7l3 3 3-3 6-4-3 9-6 10-6-10Z" fill="#662884" stroke="#d6a1ff" stroke-width="1.4"/><path d="m6 7 5 6 1 6 1-6 5-6" fill="none" stroke="#f1c6ff" stroke-width="2"/>',
- Protoss:'<path d="m12 1 7 6-2 10-5 6-5-6L5 7Z" fill="#8b6617" stroke="#ffe38d" stroke-width="1.5"/><path d="m12 4 4 5-4 10-4-10Z" fill="#f7c94e" stroke="#fff2bd" stroke-width="1"/>',
- Random:'<circle cx="12" cy="12" r="10" fill="#245a6c" stroke="#8beaff" stroke-width="1.5"/><path d="M9 8c0-4 7-4 7 0 0 3-4 3-4 6" fill="none" stroke="#c9faff" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="#c9faff"/>'
- };
- return '<span class="race-icon" role="img" aria-label="'+name+'" title="'+name+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+art[name]+'</svg></span>';
+ const icons={Terran:'terran',Zerg:'zerg',Protoss:'protoss',Random:'random'};
+ return '<span class="race-icon" role="img" aria-label="'+name+'" title="'+name+'"><img src="https://cdn.jsdelivr.net/gh/sc2-pulse/sc2-icons@master/race/'+icons[name]+'.svg" width="20" height="20" alt="" aria-hidden="true" loading="lazy" /></span>';
 }
 function playerName(id){let p=find(id);return p?`${countryFlag(p.country)} ${raceIcon(p.race)} <span>${esc(p.name)}</span>`:'Unknown'}
 function leagueBadge(league,large=false){
