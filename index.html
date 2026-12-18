@@ -239,29 +239,28 @@ function leaderboard(){let ordered=sorted();return `<div class="flex space"><div
 function sc2ProfileLink(raw){const v=String(raw||'').trim();const m=v.match(/^https:\/\/(?:starcraft2\.blizzard\.com|starcraft2\.com)\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?profile\/(1|2|3|5)\/(1|2)\/(\d+)(?:\/?(?:\?.*)?)?$/i);return m?'https://starcraft2.blizzard.com/profile/'+m[1]+'/'+m[2]+'/'+m[3]:''}
 function sc2PortraitLink(raw){const v=String(raw||'').trim();try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='static.starcraft2.com'&&/\.(jpg|jpeg|png|webp)$/i.test(u.pathname)?v:''}catch{return ''}}
 const SC2_CHARACTER_PORTRAITS=[
- {id:'ghost',name:'Ghost',race:'Terran',file:'ghost'},
- {id:'nova',name:'Nova',race:'Terran',file:'nova'},
- {id:'marine',name:'Marine',race:'Terran',file:'marine'},
- {id:'kerrigan',name:'Kerrigan',race:'Zerg',file:'kerrigan'},
- {id:'queen',name:'Queen',race:'Zerg',file:'queen'},
- {id:'hydralisk',name:'Hydralisk',race:'Zerg',file:'hydralisk'},
- {id:'artanis',name:'Artanis',race:'Protoss',file:'artanis'},
- {id:'tassadar',name:'Tassadar',race:'Protoss',file:'tassadar'},
- {id:'zeratai',name:'Dark Templar',race:'Protoss',file:'darktemplar'},
- {id:'zealot',name:'Zealot',race:'Protoss',file:'zealot'}
+ {id:'raynor',name:'Jim Raynor',race:'Terran'},
+ {id:'nova',name:'Nova',race:'Terran'},
+ {id:'tychus',name:'Tychus',race:'Terran'},
+ {id:'kerrigan',name:'Kerrigan',race:'Zerg'},
+ {id:'dehaka',name:'Dehaka',race:'Zerg'},
+ {id:'stukov',name:'Stukov',race:'Zerg'},
+ {id:'artanis',name:'Artanis',race:'Protoss'},
+ {id:'tassadar',name:'Tassadar',race:'Protoss'},
+ {id:'zeratul',name:'Zeratul',race:'Protoss'},
+ {id:'alarak',name:'Alarak',race:'Protoss'}
 ];
-function sc2CharacterPortrait(id){return SC2_CHARACTER_PORTRAITS.find(x=>x.id===id)||null}
-function sc2CharacterPortraitUrl(p){return 'https://us.media.blizzard.com/sc2/media/screenshots/guide/portraits/portrait_'+p.file+'-large.jpg'}
-function sc2PortraitPicker(selected){return `<fieldset class="character-picker"><legend>Choose a StarCraft II character portrait</legend><p class="sub">Pick any character, regardless of your selected race. Only approved Hosts and Admins can save profile changes.</p><div class="character-grid"><label class="character-option"><input type="radio" name="characterPortrait" value="" ${!sc2CharacterPortrait(selected)?'checked':''}><span class="character-thumb character-default">SC2</span><span>Default</span></label>${SC2_CHARACTER_PORTRAITS.map(ch=>`<label class="character-option"><input type="radio" name="characterPortrait" value="${ch.id}" ${ch.id===selected?'checked':''}><img class="character-thumb" src="${sc2CharacterPortraitUrl(ch)}" alt="${esc(ch.name)}" loading="lazy" onerror="this.onerror=null;this.src='assets/race/${ch.race.toLowerCase()}.svg';this.classList.add('sc2-race-portrait-fallback')"><span>${esc(ch.name)}</span></label>`).join('')}</div></fieldset>`}
+const SC2_PORTRAIT_ALIASES={ghost:'nova',marine:'raynor',queen:'kerrigan',hydralisk:'dehaka',zeratai:'zeratul',zealot:'artanis'};
+function sc2CharacterPortrait(id){return SC2_CHARACTER_PORTRAITS.find(x=>x.id===(SC2_PORTRAIT_ALIASES[id]||id))||null}
+function sc2CharacterPortraitUrl(p){return 'https://raw.githubusercontent.com/Adravilag/heroes-app/main/public/assets/heroportraits/storm_ui_glues_draft_portrait_'+p.id+'.png'}
+function sc2PortraitPicker(selected){
+ const chosen=sc2CharacterPortrait(selected)?.id||'';
+ return `<fieldset class="character-picker"><legend>Choose a StarCraft character portrait</legend><p class="sub">Pick any character regardless of race. Hosts and Admins can save profile changes.</p><div class="character-grid"><label class="character-option"><input type="radio" name="characterPortrait" value="" ${!chosen?'checked':''}><span class="character-thumb character-default">SC2</span><span>Default</span></label>${SC2_CHARACTER_PORTRAITS.map(ch=>`<label class="character-option"><input type="radio" name="characterPortrait" value="${ch.id}" ${ch.id===chosen?'checked':''}><img class="character-thumb" src="${sc2CharacterPortraitUrl(ch)}" alt="${esc(ch.name)} character portrait" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden'"><span>${esc(ch.name)}</span></label>`).join('')}</div></fieldset>`
+}
 function sc2RacePortrait(p){
- const race=String(p?.race||'').trim().toLowerCase();
- const portraits={terran:'https://us.media.blizzard.com/sc2/media/screenshots/guide/portraits/portrait_marine-large.jpg',protoss:'https://us.media.blizzard.com/sc2/media/screenshots/guide/portraits/portrait_zealot-large.jpg',zerg:'https://us.media.blizzard.com/sc2/media/screenshots/guide/portraits/portrait_hydralisk-large.jpg'};
- const fallbackRace=['terran','protoss','zerg','random'].includes(race)?race:'random';
- const icon='assets/race/'+fallbackRace+'.svg?v=2';
- const custom=sc2PortraitLink(p?.sc2PortraitUrl);
- const picked=sc2CharacterPortrait(p?.characterPortrait);const src=picked?sc2CharacterPortraitUrl(picked):(custom||portraits[race]);
- const label=picked?picked.name:(fallbackRace==='random'?'Random / unspecified race':fallbackRace.charAt(0).toUpperCase()+fallbackRace.slice(1));
- return src?`<span class="sc2-avatar-frame sc2-race-${fallbackRace}"><img class="sc2-avatar sc2-race-portrait" src="${esc(src)}" alt="${esc(label)} StarCraft II portrait" loading="lazy" onerror="this.onerror=null;this.src='${icon}';this.classList.add('sc2-race-portrait-fallback')"></span>`:`<span class="sc2-avatar-frame sc2-race-${fallbackRace}"><img class="sc2-avatar sc2-race-portrait sc2-race-portrait-fallback" src="${icon}" alt="${esc(label)} emblem" loading="lazy"></span>`;
+ const chosen=sc2CharacterPortrait(p?.characterPortrait);
+ if(!chosen)return '<span class="sc2-avatar-frame"><span class="sc2-avatar sc2-avatar-placeholder" aria-label="Default portrait">SC2</span></span>';
+ return `<span class="sc2-avatar-frame sc2-race-${chosen.race.toLowerCase()}"><img class="sc2-avatar sc2-race-portrait" src="${sc2CharacterPortraitUrl(chosen)}" alt="${esc(chosen.name)} character portrait" loading="lazy" onerror="this.onerror=null;this.outerHTML='<span class=&quot;sc2-avatar sc2-avatar-placeholder&quot;>SC2</span>'"></span>`;
 }
 function profile(){let p=find(profileId),s=p&&stats(p);if(!p)return '<button data-back="1">← Leaderboard</button>';let rank=state.players.filter(x=>x.active!==false).sort((a,b)=>b.rating-a.rating).findIndex(x=>x.id===p.id)+1;return `<button class="secondary" data-back="1">← Leaderboard</button><div class="card topgap"><div class="flex space"><div class="sc2-profile-head">${sc2RacePortrait(p)}<div><h2 style="margin-bottom:4px">${playerName(p.id)}</h2><p class="muted">Rank #${rank} · ${leagueBadge(division(s,p),true)}</p>${sc2ProfileLink(p.sc2ProfileUrl)?`<a class="sc2-bnet-link" href="${esc(sc2ProfileLink(p.sc2ProfileUrl))}" target="_blank" rel="noopener noreferrer">View Battle.net SC2 profile ↗</a>`:''}</div></div>${sharedMode==='shared'&&!canWriteShared()?'':'<button data-edit="'+p.id+'" class="secondary">Edit profile</button>'}</div><div class="stats topgap"><div class="stat"><strong>${p.rating}</strong><span>All-time MMR</span></div><div class="stat"><strong>${s.w}–${s.l}</strong><span>Wins / losses</span></div><div class="stat"><strong>${s.played?Math.round(s.w/s.played*100)+'%':'—'}</strong><span>Win rate</span></div><div class="stat"><strong>${p.streak}</strong><span>Current streak</span></div><div class="stat"><strong>${p.best}</strong><span>Best streak</span></div><div class="stat"><strong>${Math.min(PLACEMENT_GAMES,s.played)}/${PLACEMENT_GAMES}</strong><span>Placement games</span></div></div><h3 class="topgap">Other in-game names</h3><p class="muted">${p.aliases.length?p.aliases.map(esc).join(' · '):'None added'}</p></div><div class="card"><h3>Recent matches</h3>${matchList(state.matches.filter(m=>[...m.a,...m.b].includes(p.id)).slice(-8).reverse())}</div>`}
 function matchRatings(match,side){
