@@ -247,7 +247,7 @@ async function resolveLadderNames(rows){
    completed+=batch.length;
    const el=document.querySelector('#ladderStatus');if(el&&serial===ladderLookupSerial)el.textContent='Looking up player names ('+completed+'/'+keys.length+')…';
  }}
- await Promise.all([worker(),worker()]);
+ await worker();
  if(serial!==ladderLookupSerial||tab!=='ladder')return;
  const done=document.querySelector('#ladderStatus');if(done)done.textContent='Rankings loaded · '+found+' new names found'+(failed?' · Some profiles unavailable from Nonapa':'')+'.';
 }
