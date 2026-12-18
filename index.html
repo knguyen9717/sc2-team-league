@@ -239,7 +239,7 @@ function leaderboard(){let ordered=sorted();return `<div class="flex space"><div
 function sc2ProfileLink(raw){const v=String(raw||'').trim();const m=v.match(/^https:\/\/(?:starcraft2\.blizzard\.com|starcraft2\.com)\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?profile\/(1|2|3|5)\/(1|2)\/(\d+)(?:\/?(?:\?.*)?)?$/i);return m?'https://starcraft2.blizzard.com/profile/'+m[1]+'/'+m[2]+'/'+m[3]:''}
 function sc2PortraitLink(raw){const v=String(raw||'').trim();try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='static.starcraft2.com'&&/\.(jpg|jpeg|png|webp)$/i.test(u.pathname)?v:''}catch{return ''}}
 const SC2_CHARACTER_PORTRAITS=[
- {id:'raynor',name:'Jim Raynor',race:'Terran',file:'raynor'},
+ {id:'ghost',name:'Ghost',race:'Terran',file:'ghost'},
  {id:'nova',name:'Nova',race:'Terran',file:'nova'},
  {id:'marine',name:'Marine',race:'Terran',file:'marine'},
  {id:'kerrigan',name:'Kerrigan',race:'Zerg',file:'kerrigan'},
