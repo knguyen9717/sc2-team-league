@@ -193,7 +193,7 @@ const raceOptions=[['','Not selected'],['Terran','Terran'],['Zerg','Zerg'],['Pro
 function raceIcon(race){
  const name=String(race||'');if(!['Terran','Zerg','Protoss','Random'].includes(name))return '';
  const icons={Terran:'terran',Zerg:'zerg',Protoss:'protoss',Random:'random'};
- return '<span class="race-icon" role="img" aria-label="'+name+'" title="'+name+'"><img src="assets/race/'+icons[name]+'.svg" width="20" height="20" alt="" aria-hidden="true" loading="lazy" /></span>';
+ return '<span class="race-icon" role="img" aria-label="'+name+'" title="'+name+'"><img src="assets/race/'+icons[name]+'.svg?v=race-fix-20261217" width="20" height="20" alt="" aria-hidden="true" loading="lazy" /></span>';
 }
 function playerName(id){let p=find(id);return p?`${countryFlag(p.country)} ${raceIcon(p.race)} <span>${esc(p.name)}</span>`:'Unknown'}
 function leagueBadge(league,large=false){
