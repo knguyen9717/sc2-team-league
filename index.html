@@ -228,7 +228,7 @@ function ladder(){const seasons=(ladderSeasons.length?ladderSeasons:Array.from({
 const LADDER_NAMES_CACHE_KEY='sc2arena-nonapa-name-cache-v1',LADDER_NAMES_TTL=24*86400000;
 const LADDER_ALIASES_KEY='sc2arena-profile-aliases-v1';
 const ladderAliases=new Map();
-try{const saved=JSON.parse(localStorage.getItem(LADDER_ALIASES_KEY)||'[]');if(Array.isArray(saved))for(const entry of saved){if(Array.isArray(entry)&&/^[1235]\\/[12]\\/\\d+$/.test(entry[0])&&Array.isArray(entry[1]))ladderAliases.set(entry[0],entry[1].filter(v=>typeof v==='string').slice(-8))}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(LADDER_ALIASES_KEY)||'[]');if(Array.isArray(saved))for(const entry of saved){if(Array.isArray(entry)&&/^[1235]\/[12]\/\d+$/.test(entry[0])&&Array.isArray(entry[1]))ladderAliases.set(entry[0],entry[1].filter(v=>typeof v==='string').slice(-8))}}catch(e){}
 function ladderAliasBadge(key){const aliases=ladderAliases.get(key)||[];if(!aliases.length)return '';const previous=aliases[aliases.length-1];return '<span class="ladder-alias-label" title="Earlier name observed for this same SC2 profile ID on this browser; not evidence of smurfing" aria-label="Previously '+esc(previous)+'">Previously: '+esc(ladderDisplayName(previous))+'</span>'}
 function saveLadderAliases(){try{localStorage.setItem(LADDER_ALIASES_KEY,JSON.stringify([...ladderAliases].slice(-1500)))}catch(e){}}
 
