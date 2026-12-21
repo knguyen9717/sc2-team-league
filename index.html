@@ -226,7 +226,7 @@ const LADDER_PROXY=PROJECT_URL+'/functions/v1/sc2-nonapa-ladder';
 let ladderResults=null,ladderSeasons=[],ladderRegion=1,ladderSeason='69',ladderPage=0,ladderModeId=2,ladderStatus='Rankings load automatically when you select a game mode, region or season.';
 const LADDER_MIN_GAMES=15,LADDER_PAGE_SIZE=50,LADDER_SOURCE_PAGE_SIZE=100;
 const ladderResponseCache=new Map(),LADDER_RESPONSE_TTL=5*60*1000;
-const ladderModes={2:{name:'2v2 Arranged Team',count:2,queue:202},3:{name:'2v2 Random',count:1,queue:202},4:{name:'3v3 Arranged Team',count:3,queue:203},5:{name:'3v3 Random',count:1,queue:203}};
+const ladderModes={2:{name:'2v2 Arranged Team',count:2,queue:202},3:{name:'2v2 Random',count:1,queue:202},4:{name:'3v3 Arranged Team',count:3,queue:203},5:{name:'3v3 Random',count:1,queue:203},6:{name:'4v4 Arranged Team',count:4,queue:204},7:{name:'4v4 Random',count:1,queue:204}};
 function ladderModeInfo(mode){return ladderModes[mode]||ladderModes[2]}
 let ladderQualified=[],ladderRawPage=0,ladderRawExhausted=false,ladderHasNext=false,ladderLoadSerial=0,ladderFilterKey='';
 function ladderGameCount(t){return Math.max(0,Number(t.wins)||0)+Math.max(0,Number(t.losses)||0)}
