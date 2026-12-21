@@ -248,7 +248,8 @@ function ladderRegionFlag(region){const r=Number(region);const code=r===2?'eu':r
 function ladderTeamBadge(t){const v=String(t.leagueName||t.league||'').toLowerCase();const names={master:'master',grandmaster:'grandmaster',diamond:'diamond'};const kind=names[v];return kind?'<img class="ladder-league-badge" src="assets/league/'+kind+'.svg?v=2" alt="'+kind+' league" title="'+kind+'"/>':''}
 function ladderDisplayName(name){return String(name||'').replace(/#[0-9]+$/,'')}
 const ladderHackerProfileIds=new Set(['2/1/11369989','2/1/11374551','2/1/5420116','2/1/11382979']); // Community label requested by site owner; use stable Nonapa region/realm/profile IDs.
-function ladderHackerLabel(key){return ladderHackerProfileIds.has(key)?'<span class="ladder-hacker-label" title="Community-designated Hacker label">Hacker</span>':''}
+const ladderReportedProfileIds=new Set(['2/1/11373278','2/1/10931311']);
+function ladderHackerLabel(key){if(ladderReportedProfileIds.has(key))return '<span class="ladder-hacker-label" title="Community report; cheating not independently verified">Hacker — reported</span>';return ladderHackerProfileIds.has(key)?'<span class="ladder-hacker-label" title="Community-designated Hacker label">Hacker</span>':''}
 
 function ladderActivity(t){
  const timestamp=Number(t.lastPlayedTimestamp);
